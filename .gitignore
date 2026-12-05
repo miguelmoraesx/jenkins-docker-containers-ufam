@@ -4,4 +4,8 @@ dist/
 jenkins-workspace/
 evidencias/
 *.log
+node_modules/
+.presentation-build/
+output/
+assets/
 
