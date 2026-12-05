@@ -2,6 +2,12 @@
 
 Projeto da terceira atividade prática de Gerência de Configuração (UFAM, 2026/2). O pipeline usa um contêiner `eclipse-temurin` para compilar e empacotar o código e um segundo contêiner `maven` para compilar e executar os testes JUnit contra o JAR produzido na etapa anterior.
 
+## Entrega
+
+- [Apresentação no Google Slides](https://docs.google.com/presentation/d/1WRxcRkiBRJCtT0cEVwlt_pkvuFXfBWyjgm54syhuUxI)
+- [Vídeo do cenário 1: sucesso](https://github.com/miguelmoraesx/jenkins-docker-containers-ufam/releases/download/atividade-2026-2/cenario-1-sucesso.webm)
+- [Vídeo do cenário 2: falha de compilação](https://github.com/miguelmoraesx/jenkins-docker-containers-ufam/releases/download/atividade-2026-2/cenario-2-falha-compilacao.webm)
+
 ## Arquitetura
 
 1. O Jenkins obtém o código do GitHub.
@@ -30,6 +36,15 @@ Abra `http://localhost:8088`, entre com `admin` e a senha do arquivo `.env`. A i
 - `cenario-2-falha-compilacao`, ligado à branch `scenario/build-failure`.
 
 Os dois jobs usam o mesmo `Jenkinsfile`. A diferença é a branch obtida do GitHub. A branch de falha contém um erro de sintaxe intencional e verificável no código Java.
+
+## Gravar novamente os cenários
+
+O script `scripts/record-jenkins-scenario.mjs` usa Playwright para abrir o Jenkins, clicar em **Build Now**, acompanhar o console e gravar um WebM. Com Playwright instalado:
+
+```bash
+node scripts/record-jenkins-scenario.mjs cenario-1-sucesso SUCCESS cenario-1-sucesso.webm
+node scripts/record-jenkins-scenario.mjs cenario-2-falha-compilacao FAILURE cenario-2-falha-compilacao.webm "';' expected"
+```
 
 ## Encerrar
 
