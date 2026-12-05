@@ -24,7 +24,7 @@ docker compose up -d jenkins
 docker compose logs -f jenkins
 ```
 
-Abra `http://localhost:8080`, entre com `admin` e a senha do arquivo `.env`. A inicialização cria dois jobs:
+Abra `http://localhost:8088`, entre com `admin` e a senha do arquivo `.env`. A inicialização cria dois jobs:
 
 - `cenario-1-sucesso`, ligado à branch `main`;
 - `cenario-2-falha-compilacao`, ligado à branch `scenario/build-failure`.

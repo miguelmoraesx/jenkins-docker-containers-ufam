@@ -1,6 +1,6 @@
 FROM docker:29.1-cli AS docker_cli
 
-FROM jenkins/jenkins:2.528.2-lts-jdk21
+FROM jenkins/jenkins:lts-jdk21
 
 USER root
 ARG DOCKER_GID=985
