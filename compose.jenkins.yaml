@@ -1,0 +1,15 @@
+services:
+  build:
+    working_dir: /var/jenkins_home
+    volumes: !override
+      - jenkins_home:/var/jenkins_home:ro
+      - build_artifacts:/artifacts
+      - build_target:/tmp/build-target
+  test:
+    working_dir: /var/jenkins_home
+    volumes: !override
+      - jenkins_home:/var/jenkins_home:ro
+      - build_artifacts:/artifacts:ro
+      - test_target:/tmp/test-target
+      - maven_cache:/root/.m2
+
