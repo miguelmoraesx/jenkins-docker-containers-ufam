@@ -1,124 +1,65 @@
-# Auditoria final — Jenkins com Docker
+# Auditoria da atividade prática 03 — Jenkins com Docker
 
-Data da auditoria: **05/12/2026**, fuso `America/Manaus`  
-Classificação: **APTO COM RESSALVAS**
+**Parecer: APTO PARA ENTREGA.** Os dois players avançaram em uma sessão anônima do Chrome, com mídia carregada (readyState 4). Na sessão institucional, o player do primeiro vídeo marcou 0:45 de 1:29 e o segundo marcou 0:18 de 1:03. O professor pode assistir no navegador pelos links dos slides 19 e 21.
 
-## Escopo e resultado executivo
+A pasta contém os dois MP4, o README com o endereço do único Google Slides oficial, um ZIP com as configurações e evidências das duas execuções e este relatório com a matriz. O documento Slides continua no Meu Drive institucional e seu identificador foi preservado.
 
-Foram auditados o repositório Git, as duas branches de cenário, o Jenkins em execução, os arquivos Compose, o código Java, os testes JUnit, os logs integrais dos jobs, os vídeos finais e a apresentação indicada para entrega.
+Revisão de 06/12/2026. As execuções desta entrega foram gravadas em 05/12, horário de Manaus. A API do Jenkins confirma os resultados abaixo. As execuções #2 e #3 descritas no relatório anterior pertenciam aos vídeos antigos.
 
-Os requisitos funcionais foram demonstrados com comandos e resultados reais:
+## Material oficial
 
-- build Java 21 executado no contêiner `eclipse-temurin:21-jdk`;
-- testes executados em outro contêiner, `maven:3.9.9-eclipse-temurin-21`;
-- quatro testes JUnit concluídos com `Failures: 0`, `Errors: 0` e `Skipped: 0`;
-- falha real de compilação na branch dedicada, com `error: ';' expected`;
-- etapa de testes pulada após a falha de compilação;
-- vídeos novos gravados a partir de acionamento manual pelo botão **Build Now**;
-- apresentação final criada no documento Google Slides solicitado.
+- [Apresentação com 25 slides](https://docs.google.com/presentation/d/14jdXYM90kFvyEGZBet4NahKbMYH20TArHLgBZVIi84o)
+- [Pasta oficial](https://drive.google.com/drive/folders/1MAT27y8zCJz8a95ZkTgEsRym5HfTtvBB)
+- [Vídeo 1 — sucesso](https://drive.google.com/file/d/1LVjjUVQD9LrwJSa5UP5dzYJ-Uc48wuIF/view)
+- [Vídeo 2 — falha de compilação](https://drive.google.com/file/d/14TkKZGhqWb_3IYgLh-HYtQQtbKsKrsCG/view)
+- [Código e instruções de reprodução](https://github.com/miguelmoraesx/jenkins-docker-containers-ufam)
 
-As ressalvas não invalidam a demonstração: o nome dos integrantes não foi fornecido/verificado e algumas dependências de infraestrutura usam tags ou plugins não fixados por digest/versão.
+## Resultados e integridade
 
-## Artefatos finais
+| Cenário | Versão obtida do GitHub | Duração do job | Resultado observado |
+|---|---|---:|---|
+| cenario-1-sucesso #3 | main, 467dad6 | 10,882 s | Contêiner build 01c114f583ef, teste d54c68ccb59f. Surefire executou 4 testes, com 0 falhas, erros e ignorados. SUCCESS. |
+| cenario-2-falha-compilacao #4 | scenario/build-failure, aac5bd6 | 5,170 s | Contêiner build 6cd91b96c72b. TemperatureConverter.java:9, `error: ';' expected`. Saída 123. O Jenkins pula a etapa de testes e registra FAILURE. |
 
-- Repositório público: <https://github.com/miguelmoraesx/jenkins-docker-containers-ufam>
-- Apresentação: <https://docs.google.com/presentation/d/14jdXYM90kFvyEGZBet4NahKbMYH20TArHLgBZVIi84o>
-- Vídeo — sucesso: <https://github.com/miguelmoraesx/jenkins-docker-containers-ufam/releases/download/atividade-2026-2/cenario-1-sucesso.webm>
-- Vídeo — falha: <https://github.com/miguelmoraesx/jenkins-docker-containers-ufam/releases/download/atividade-2026-2/cenario-2-falha-compilacao.webm>
+O build gera um JAR com javac e jar. O contêiner Maven monta o JAR em leitura e compila os testes contra ele. O override dá aos dois serviços acesso de leitura ao volume jenkins_home. Os logs de #3 mostram dois nomes de contêiner e a soma SHA-256 do JAR. O código de saída determina o status do job. A verificação dos logs e dos arquivos selecionados para publicação não encontrou a senha local. Não foram identificados resultados fabricados no material inspecionado.
 
-## Ambiente efetivamente validado
+## Vídeos e revisão visual
 
-| Componente | Versão observada | Origem da evidência |
-|---|---:|---|
-| Jenkins | 2.580.3 | cabeçalho HTTP `X-Jenkins` |
-| Java no Jenkins/build | Eclipse Temurin 21.0.13.1 | `java -version` no contêiner |
-| Maven no teste | 3.9.9 | `mvn -version` na imagem de teste |
-| Java no teste | 21.0.7 | `mvn -version` na imagem de teste |
-| Docker Engine | 29.5.3 | `docker version` |
-| Docker CLI no Jenkins | 29.1.5 | `docker version` dentro do Jenkins |
-| Docker Compose no Jenkins | 5.0.1 | `docker compose version` dentro do Jenkins |
-| Docker Compose no host | 5.1.0 | `docker compose version` |
+Os WebM anteriores duravam 16,84 e 9,24 s. Já mostravam o console, mas o acionamento, a configuração e a leitura do resultado tinham pouco espaço. A gravação final mostra comandos Bash executados progressivamente, a interface real do Jenkins e pausas sobre resultados específicos. A navegação e o clique em Construir agora são automatizados. A autenticação ocorre antes da captura. O pipeline executa na sua velocidade normal.
 
-## Execuções Jenkins auditadas
+Ambos os MP4 são H.264, 1920 × 1080, 25 fps, sem áudio. O primeiro dura 1:29,04 e o segundo 1:03,16. O vídeo 1 mostra o conversor, as assertions, o Compose e os dois contêineres. O vídeo 2 mostra o diff da branch, a mensagem do compilador e o estágio pulado. Os arquivos foram decodificados, inspecionados em amostras ao longo da duração e comparados com as capturas e os logs das mesmas execuções.
 
-### Cenário 1 — sucesso
+| MP4 | SHA-256 |
+|---|---|
+| 01_Cenario_Sucesso_Jenkins_Docker.mp4 | 404ee556687d466c4d9559a9b4a89ab793bdfd705dd2ad9a5aedb11c907ad78c |
+| 02_Cenario_Falha_Compilacao_Jenkins_Docker.mp4 | 1f3d06b20089d549f56f3e4e11e7b2bb1c6ed2bdb4b58287dfe43dd1a63f590e |
 
-- Job: `cenario-1-sucesso` **#2**
-- Início: `05/12/2026 22:48:54.765` (Manaus)
-- Duração: `12,969 s`
-- Branch: `main`
-- Commit obtido pelo Jenkins: `9665aa784487503c5fa9a804f2726ff4361e73dd`
-- Resultado: `SUCCESS`
-- Evidência principal do log: `Tests run: 4, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS` e `Finished: SUCCESS`.
+Os 40 slides da atividade anterior foram renderizados. A apresentação nova segue suas proporções 16:9, os dois símbolos institucionais no topo, fundo branco, Arial, títulos em itálico sublinhado, destaques #085261 e #E0F7FA, rodapé e numeração. A capa usa o nome e a matrícula que constam no PowerPoint original. Os 25 slides foram exportados e inspecionados. As evidências de console dos slides 20 e 22 são recortes das execuções filmadas.
 
-### Cenário 2 — falha de compilação
+## Matriz de conformidade
 
-- Job: `cenario-2-falha-compilacao` **#3**
-- Início: `05/12/2026 22:49:19.262` (Manaus)
-- Duração: `5,410 s`
-- Branch: `scenario/build-failure`
-- Commit obtido pelo Jenkins: `aac5bd6585ccb5d7a7e74590bcdb8a4ec9c3c60f`
-- Resultado: `FAILURE`
-- Evidência principal do log: `error: ';' expected`, `Stage "Testes em outro contêiner" skipped due to earlier failure(s)` e `Finished: FAILURE`.
+| ID | Requisito do professor | Evidência real | Arquivo ou localização | Slide | Vídeo e timestamp | Status |
+|---:|---|---|---|---|---|---|
+| 1 | Jenkins local | Controlador local em :8088, jobs consultados pela API | compose.yaml; jenkins/Dockerfile | 5, 12–13 | V1 00:43–00:50 | ATENDIDO |
+| 2 | Integração com GitHub | remote, hash e checkout | init.groovy.d; console #3 | #16 | V1 00:02–00:06 e 01:00–01:05 | ATENDIDO |
+| 3 | Dois métodos | Conversões F→C e C→F | TemperatureConverter.java | 6 | V1 00:09–00:13 | ATENDIDO |
+| 4 | Pelo menos dois testes | Quatro @Test com assertEquals | TemperatureConverterTest.java | 7 | V1 00:17–00:20 | ATENDIDO |
+| 5 | Pipeline integrado | GitSCM por branch, checkout scm | Jenkinsfile | 16–17 | V1 00:22–00:26 | ATENDIDO |
+| 6 | Build em Docker | javac, jar e hash | compose.yaml; console #3 | 8–9 | V1 00:28–00:33 e 01:05–01:09 | ATENDIDO |
+| 7 | Testes em outro contêiner | Maven + Surefire, 4/4 | compose.yaml; tests/pom.xml | 10–11, 20 | V1 01:10–01:23 | ATENDIDO |
+| 8 | Isolamento | IDs diferentes, JAR montado somente leitura | compose.jenkins.yaml; logs | 14–15, 18 | V1 01:05–01:15 | ATENDIDO |
+| 9 | Dois acionamentos manuais | Botão do job acionado pela automação da interface | console #3 e #4 | 19, 21 | V1 00:48–00:51; V2 00:28–00:31 | ATENDIDO |
+| 10 | Arquivos Compose | Serviços, comandos, volumes e override completos | compose.yaml e compose.jenkins.yaml | 8–15 | V1 00:27–00:41 (serviços) | ATENDIDO |
+| 11 | Chamada pelo Jenkinsfile | Dois comandos compose run com ambos os arquivos | Jenkinsfile | 17 | V1 00:22–00:26 | ATENDIDO |
+| 12 | Apresentação da adaptação | Comparação e fluxo editável | Google Slides | 3–4, 18 | — | ATENDIDO |
+| 13 | Vídeos reais | Build #3 SUCCESS e #4 FAILURE; teste pulado no segundo | MP4 e logs | 19–23 | V1 00:48–01:28; V2 00:28–01:02 | ATENDIDO |
+| 14 | Links na apresentação | Dois botões com IDs UFAM verificados no Drive | Google Slides | 19, 21 | — | ATENDIDO |
 
-## Auditoria dos vídeos
+Total dos 14 requisitos do enunciado: 14 atendidos, 0 parciais, 0 não atendidos e 0 não verificados. A verificação operacional do player é registrada separadamente.
 
-| Arquivo | Propriedades | SHA-256 | Eventos observados |
-|---|---|---|---|
-| `cenario-1-sucesso.webm` | 1440×900, VP8, 25 fps, 16,84 s, sem áudio | `93cf6df2ae5f5be6bd1dbe9075c7eff2e741545bcd440c86ac3d024d67a80166` | 0,5–4 s: job e checkout; 6–10 s: criação dos contêineres de build/teste; 12–16 s: 4/4 testes e `Finished: SUCCESS` |
-| `cenario-2-falha-compilacao.webm` | 1440×900, VP8, 25 fps, 9,24 s, sem áudio | `5abaf8f8fc911cb193cd88fed731aed25afb877743c27ce42afc9b2e7059d3c8` | 0,5–2 s: Stage View de falha; 4–6 s: checkout da branch; 6–8,5 s: erro do `javac`, testes pulados e `Finished: FAILURE` |
+## Publicação e reprodutibilidade
 
-As gravações finais começam após a autenticação. Não exibem senha, token ou outra credencial. Os arquivos anteriores foram preservados localmente em `evidencias/original/` e não fazem parte do Git.
+Os dois uploads foram concluídos pelo perfil UFAM. Metadados do Drive confirmam titularidade institucional e os mesmos tamanhos dos arquivos locais (8.467.336 e 5.883.528 bytes). A permissão herdada é Editor para qualquer pessoa com o link, conforme escolha do titular. Os botões dos slides usam os IDs das cópias institucionais. A localização oficial agrega os vídeos, evidências, configurações, instruções de reprodução e este relatório.
 
-## Matriz de rastreabilidade
-
-| # | Requisito | Implementação/evidência | Status |
-|---:|---|---|---|
-| 1 | Jenkins local integrado ao GitHub | `compose.yaml`, `jenkins/Dockerfile`, `01-security-and-jobs.groovy`; repositório público | Atendido |
-| 2 | Fonte em Java com dois métodos | `TemperatureConverter.java`, métodos F→C e C→F | Atendido |
-| 3 | Pelo menos dois testes | `TemperatureConverterTest.java`, quatro testes JUnit | Atendido |
-| 4 | Pipeline em Jenkins | `Jenkinsfile` declarativo com checkout, build e teste | Atendido |
-| 5 | Build em contêiner | serviço `build`, imagem Temurin 21 | Atendido |
-| 6 | Testes em outro contêiner | serviço `test`, imagem Maven/Temurin | Atendido |
-| 7 | Etapas isoladas | processos/imagens/targets distintos; compartilhamento controlado de checkout e artefato | Atendido |
-| 8 | Integração entre as etapas | volume `gc_build_artifacts`; teste usa o JAR em modo somente leitura | Atendido |
-| 9 | Execução manual com sucesso | Jenkins job #2 e vídeo do cenário 1 | Atendido |
-| 10 | Build e testes bem-sucedidos | 4/4 testes, `BUILD SUCCESS`, `Finished: SUCCESS` | Atendido |
-| 11 | Execução manual com falha de compilação | Jenkins job #3 e vídeo do cenário 2 | Atendido |
-| 12 | Testes não executados após falha | stage explicitamente pulado no log | Atendido |
-| 13 | Apresentação explica configuração e integração | 23 slides no documento solicitado, com arquivos, arquitetura e evidências | Atendido |
-| 14 | Links dos vídeos na apresentação | botões nos slides de evidência e referências finais | Atendido |
-| 15 | Sem dados simulados | logs, metadados e capturas provêm das execuções reais | Atendido |
-| 16 | Integrantes no título quando em dupla | nenhum nome verificável foi fornecido | Pendente de informação |
-
-## Correções realizadas durante a auditoria
-
-1. Removidas mensagens `echo` que poderiam ser confundidas com evidência de sucesso.
-2. Removido o diagnóstico `docker compose ... ps -a || true` do `post` do Jenkinsfile. Os resultados agora dependem apenas dos códigos de saída reais.
-3. Corrigida a documentação de isolamento: o checkout é montado como somente leitura no contêiner de testes, mas os fontes principais não são recompilados; o teste consome o JAR produzido.
-4. Alterado o gravador Playwright para autenticar antes de iniciar a captura, evitando registrar a tela de login.
-5. Reexecutados e republicados os dois vídeos, mantendo URLs estáveis na release.
-6. Atualizada a apresentação existente, originalmente vazia, com conteúdo e capturas reais.
-
-## Segurança e higiene
-
-- `.env` está ignorado e não é rastreado.
-- O histórico Git foi varrido para padrões de token, chave privada e senha literal; nenhum segredo foi encontrado.
-- O repositório está público, com branch padrão `main`.
-- Os targets e o volume de artefato são limpos antes de cada execução.
-- `docker compose run --rm --no-deps` remove os contêineres one-off e não inicia serviços desnecessários.
-
-## Ressalvas e recomendações
-
-1. **Identificação dos integrantes:** preencher o nome completo na capa somente após confirmação do aluno ou da dupla.
-2. **Reprodutibilidade de longo prazo:** substituir `jenkins/jenkins:lts-jdk21` e `docker:29.1-cli` por versões/digests fixos; fixar versões dos plugins em `plugins.txt`.
-3. **Relatórios Jenkins:** em uma evolução futura, copiar o XML do Surefire para o workspace e publicar com a etapa `junit`, mantendo a execução dos testes no contêiner.
-
-## Referências oficiais consultadas
-
-- Jenkins Pipeline: <https://www.jenkins.io/doc/pipeline/>
-- Jenkins Pipeline Syntax: <https://www.jenkins.io/doc/book/pipeline/syntax/>
-- Docker Compose `run`: <https://docs.docker.com/reference/cli/docker/compose/run/>
-- Maven Surefire com JUnit Platform: <https://maven.apache.org/surefire/maven-surefire-plugin/examples/junit-platform.html>
-- JUnit 5 User Guide: <https://junit.org/junit5/docs/current/user-guide/>
+As tags do controlador e as versões dos plugins permitem variação em uma reinstalação. Fixá-las é uma melhoria opcional de reprodutibilidade. A identificação acadêmica foi resolvida com o PowerPoint de referência. As alterações de entrega abrangem a apresentação, a documentação, a matriz e os MP4. A implementação e a branch de falha foram preservadas.
 

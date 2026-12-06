@@ -5,8 +5,10 @@ Projeto da terceira atividade prática de Gerência de Configuração (UFAM, 202
 ## Entrega
 
 - [Apresentação no Google Slides](https://docs.google.com/presentation/d/14jdXYM90kFvyEGZBet4NahKbMYH20TArHLgBZVIi84o)
-- [Vídeo do cenário 1: sucesso](https://github.com/miguelmoraesx/jenkins-docker-containers-ufam/releases/download/atividade-2026-2/cenario-1-sucesso.webm)
-- [Vídeo do cenário 2: falha de compilação](https://github.com/miguelmoraesx/jenkins-docker-containers-ufam/releases/download/atividade-2026-2/cenario-2-falha-compilacao.webm)
+- [Assistir ao cenário 1 no Drive institucional](https://drive.google.com/file/d/1LVjjUVQD9LrwJSa5UP5dzYJ-Uc48wuIF/view)
+- [Assistir ao cenário 2 no Drive institucional](https://drive.google.com/file/d/14TkKZGhqWb_3IYgLh-HYtQQtbKsKrsCG/view)
+- [Pasta oficial de entrega](https://drive.google.com/drive/folders/1MAT27y8zCJz8a95ZkTgEsRym5HfTtvBB)
+- [Código e configurações no GitHub](https://github.com/miguelmoraesx/jenkins-docker-containers-ufam)
 
 ## Arquitetura
 
