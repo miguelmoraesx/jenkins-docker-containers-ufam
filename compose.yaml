@@ -20,7 +20,6 @@ services:
         jar --create --file /artifacts/temperature-converter.jar \
           -C /tmp/build-target/classes .
         sha256sum /artifacts/temperature-converter.jar
-        echo "BUILD CONCLUÍDO NO CONTÊINER build"
 
   test:
     image: maven:3.9.9-eclipse-temurin-21
@@ -41,7 +40,6 @@ services:
           -f "$${SOURCE_DIR}/tests/pom.xml" \
           -Dmain.jar=/artifacts/temperature-converter.jar \
           test
-        echo "TESTES CONCLUÍDOS NO CONTÊINER test"
 
   jenkins:
     build:

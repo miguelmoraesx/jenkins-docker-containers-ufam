@@ -28,16 +28,29 @@ const browser = await chromium.launch({
   executablePath: "/usr/bin/google-chrome",
   args: ["--no-sandbox"],
 });
+const authenticationContext = await browser.newContext({
+  viewport: { width: 1440, height: 900 },
+});
+const authenticationPage = await authenticationContext.newPage();
+
+await authenticationPage.goto("http://127.0.0.1:8088/login", {
+  waitUntil: "domcontentloaded",
+});
+await authenticationPage.locator("#j_username").fill(localEnv.JENKINS_ADMIN_ID);
+await authenticationPage
+  .locator("input[name='j_password']")
+  .fill(localEnv.JENKINS_ADMIN_PASSWORD);
+await authenticationPage.getByRole("button", { name: /sign in|entrar/i }).click();
+await authenticationPage.waitForLoadState("networkidle");
+const storageState = await authenticationContext.storageState();
+await authenticationContext.close();
+
 const context = await browser.newContext({
   viewport: { width: 1440, height: 900 },
+  storageState,
   recordVideo: { dir: rawVideoDir, size: { width: 1440, height: 900 } },
 });
 const page = await context.newPage();
-
-await page.goto("http://127.0.0.1:8088/login", { waitUntil: "domcontentloaded" });
-await page.locator("#j_username").fill(localEnv.JENKINS_ADMIN_ID);
-await page.locator("input[name='j_password']").fill(localEnv.JENKINS_ADMIN_PASSWORD);
-await page.getByRole("button", { name: /sign in|entrar/i }).click();
 
 await page.goto(`http://127.0.0.1:8088/job/${jobName}/`, { waitUntil: "networkidle" });
 await page.getByText(/Build Now|Construir agora/i).click();

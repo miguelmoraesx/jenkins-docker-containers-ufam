@@ -4,7 +4,7 @@ Projeto da terceira atividade prática de Gerência de Configuração (UFAM, 202
 
 ## Entrega
 
-- [Apresentação no Google Slides](https://docs.google.com/presentation/d/1WRxcRkiBRJCtT0cEVwlt_pkvuFXfBWyjgm54syhuUxI)
+- [Apresentação no Google Slides](https://docs.google.com/presentation/d/14jdXYM90kFvyEGZBet4NahKbMYH20TArHLgBZVIi84o)
 - [Vídeo do cenário 1: sucesso](https://github.com/miguelmoraesx/jenkins-docker-containers-ufam/releases/download/atividade-2026-2/cenario-1-sucesso.webm)
 - [Vídeo do cenário 2: falha de compilação](https://github.com/miguelmoraesx/jenkins-docker-containers-ufam/releases/download/atividade-2026-2/cenario-2-falha-compilacao.webm)
 
@@ -12,7 +12,7 @@ Projeto da terceira atividade prática de Gerência de Configuração (UFAM, 202
 
 1. O Jenkins obtém o código do GitHub.
 2. O serviço `build` compila apenas `src/main/java` e grava `temperature-converter.jar` no volume `gc_build_artifacts`.
-3. O serviço `test` monta o volume de artefatos como somente leitura. Ele não recebe os fontes principais e executa quatro testes JUnit contra o JAR.
+3. O serviço `test` executa em outro contêiner e monta o volume de artefatos como somente leitura. O checkout também fica visível em modo somente leitura para localizar o projeto de testes, mas o `pom.xml` não compila os fontes principais: os quatro testes JUnit usam o JAR entregue pela etapa de build.
 4. O Jenkins publica o resultado de cada etapa. Uma falha de compilação impede a execução dos testes.
 
 ## Executar build e testes sem Jenkins

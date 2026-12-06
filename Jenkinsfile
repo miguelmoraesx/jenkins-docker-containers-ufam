@@ -33,16 +33,5 @@ pipeline {
         }
     }
 
-    post {
-        always {
-            sh 'docker compose -f compose.yaml -f compose.jenkins.yaml ps -a || true'
-        }
-        success {
-            echo 'Pipeline concluído: build e quatro testes passaram em contêineres distintos.'
-        }
-        failure {
-            echo 'Pipeline interrompido por falha real de compilação ou teste.'
-        }
-    }
 }
 
