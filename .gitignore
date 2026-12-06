@@ -8,4 +8,5 @@ node_modules
 .presentation-build/
 output/
 assets/
+auditoria/
 
